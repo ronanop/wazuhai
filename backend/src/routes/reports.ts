@@ -109,21 +109,25 @@ router.get("/generate/:type", requireAuth, async (req, res) => {
         ...report,
         incidentStats: {
           open: incidents.filter((i) =>
-            [IncidentStatus.OPEN, IncidentStatus.INVESTIGATING, IncidentStatus.CONTAINED].includes(
-              i.status,
-            ),
+            i.status === IncidentStatus.OPEN ||
+            i.status === IncidentStatus.INVESTIGATING ||
+            i.status === IncidentStatus.CONTAINED,
           ).length,
           totalListed: incidents.length,
         },
         ticketStats: {
-          open: tickets.filter((t) =>
-            [TicketStatus.OPEN, TicketStatus.IN_PROGRESS, TicketStatus.BLOCKED].includes(t.status),
+          open: tickets.filter(
+            (t) =>
+              t.status === TicketStatus.OPEN ||
+              t.status === TicketStatus.IN_PROGRESS ||
+              t.status === TicketStatus.BLOCKED,
           ).length,
           overdue: tickets.filter(
             (t) =>
               t.dueAt &&
               t.dueAt.getTime() < Date.now() &&
-              ![TicketStatus.DONE, TicketStatus.CLOSED].includes(t.status),
+              t.status !== TicketStatus.DONE &&
+              t.status !== TicketStatus.CLOSED,
           ).length,
         },
         incidents: incidents.map((i) => ({

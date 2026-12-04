@@ -18,7 +18,7 @@ type SearchResponse = {
 
 function totalHits(total: SearchResponse["hits"] extends infer H
   ? H extends { total?: infer T }
-    ? T
+    ? T | undefined
     : never
   : never): number {
   if (typeof total === "number") return total;
