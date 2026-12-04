@@ -142,7 +142,7 @@ router.post("/forgot-password", async (req, res) => {
     });
     await sendMail({
       to: email,
-      subject: "Aegis password reset",
+      subject: "SOC Vision password reset",
       body: `Reset token: ${token.raw}`,
     });
   }

@@ -85,7 +85,7 @@ router.post("/test-email", requireAuth, requireRoles("ADMINISTRATOR"), async (re
   const to = typeof req.body?.to === "string" ? req.body.to : req.user!.email;
   const result = await sendMail({
     to,
-    subject: "Aegis test email",
+    subject: "SOC Vision test email",
     body: "This is a test message from Application Settings → Notifications/Email.",
   });
   await writeAudit({

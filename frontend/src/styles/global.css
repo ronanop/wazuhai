@@ -8,8 +8,9 @@
   --surface-solid: #ffffff;
   --bg0: #f0f2f5;
   --bg1: #f5f6f8;
-  --accent: #2563eb;
-  --accent-soft: rgba(37, 99, 235, 0.1);
+  --accent: #0056d2;
+  --accent-bright: #00aeef;
+  --accent-soft: rgba(0, 86, 210, 0.1);
   --danger: #dc2626;
   --success: #059669;
   --warning: #d97706;
@@ -23,7 +24,7 @@
   --sidebar-2: #161d28;
   --sidebar-text: #d7dde8;
   --sidebar-muted: #9aa4b5;
-  --sidebar-active: #3b82f6;
+  --sidebar-active: #00aeef;
   --sidebar-hover: rgba(255, 255, 255, 0.07);
   --topbar-h: 52px;
   color-scheme: light;
@@ -66,7 +67,7 @@ a {
 }
 
 ::selection {
-  background: rgba(37, 99, 235, 0.18);
+  background: rgba(0, 86, 210, 0.18);
 }
 
 /* Marketing pages only */
@@ -76,8 +77,8 @@ a {
   z-index: -1;
   overflow: hidden;
   background:
-    radial-gradient(1200px 700px at 12% -10%, rgba(37, 99, 235, 0.1), transparent 55%),
-    radial-gradient(900px 600px at 90% 10%, rgba(120, 140, 180, 0.14), transparent 50%),
+    radial-gradient(1200px 700px at 12% -10%, rgba(0, 86, 210, 0.12), transparent 55%),
+    radial-gradient(900px 600px at 90% 10%, rgba(0, 174, 239, 0.12), transparent 50%),
     linear-gradient(180deg, var(--bg0), var(--bg1) 40%, #fbfbfc);
 }
 
@@ -126,7 +127,7 @@ a {
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #1d4ed8;
+  background: #0046b0;
   transform: none;
   box-shadow: none;
 }

@@ -77,14 +77,14 @@ export function LoginPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
-        <p className="eyebrow">Enterprise Security Platform</p>
+        <p className="eyebrow">AI-Powered Next-Gen SIEM</p>
         <h1>
-          Clarity for every
-          <em> signal.</em>
+          See beyond threats.
+          <em> Secure beyond limits.</em>
         </h1>
         <p className="lede">
-          A composed command surface for monitoring, investigation, and response — crafted for teams
-          that expect precision.
+          SOC Vision brings monitoring, investigation, and response into one composed command surface —
+          grounded in Wazuh telemetry and built for precision.
         </p>
         <div className="hero-meta">
           <div>
@@ -107,7 +107,7 @@ export function LoginPage() {
       >
         <BrandMark large />
         <p className="card-copy">
-          {mode === "login" && "Sign in with your Aegis credentials."}
+          {mode === "login" && "Sign in with your SOC Vision credentials."}
           {mode === "forgot" && "Request a password reset token."}
           {mode === "reset" && "Set a new password with your reset token."}
           {mode === "invite" && "Accept your invitation and set a password."}
@@ -288,8 +288,8 @@ export function LoginPage() {
           transition: border-color 160ms ease, box-shadow 160ms ease;
         }
         .login-card input:focus {
-          border-color: rgba(28, 78, 216, 0.45);
-          box-shadow: 0 0 0 4px rgba(28, 78, 216, 0.12);
+          border-color: rgba(0, 86, 210, 0.45);
+          box-shadow: 0 0 0 4px rgba(0, 86, 210, 0.12);
         }
         .login-submit {
           width: 100%;

@@ -53,7 +53,7 @@ app.use(cookieParser());
 app.get("/api/health", (_req, res) => {
   res.json({
     status: "ok",
-    service: "aegis-backend",
+    service: "soc-vision-backend",
     phase: 8,
     timestamp: new Date().toISOString(),
   });
@@ -109,7 +109,7 @@ async function ensureAppBootstrap() {
 ensureAppBootstrap()
   .then(() => {
     app.listen(config.port, config.host, () => {
-      console.log(`Aegis API listening on http://${config.host}:${config.port}`);
+      console.log(`SOC Vision API listening on http://${config.host}:${config.port}`);
     });
   })
   .catch((err) => {

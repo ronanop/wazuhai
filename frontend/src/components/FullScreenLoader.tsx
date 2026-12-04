@@ -10,7 +10,12 @@ export function FullScreenLoader() {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
-        <span className="loader-word">Aegis</span>
+        <img
+          className="loader-logo"
+          src="/brand/soc-vision-logo.jpg"
+          alt="SOC Vision"
+          draggable={false}
+        />
         <motion.div
           className="loader-bar"
           initial={{ scaleX: 0 }}
@@ -29,15 +34,15 @@ export function FullScreenLoader() {
           gap: 1rem;
           justify-items: center;
         }
-        .loader-word {
-          font-family: var(--display);
-          font-size: 2.6rem;
-          letter-spacing: -0.03em;
+        .loader-logo {
+          width: min(280px, 72vw);
+          height: auto;
+          display: block;
         }
         .loader-bar {
           width: 72px;
           height: 2px;
-          background: linear-gradient(90deg, transparent, var(--accent), transparent);
+          background: linear-gradient(90deg, transparent, var(--accent), var(--accent-bright), transparent);
           transform-origin: center;
         }
       `}</style>

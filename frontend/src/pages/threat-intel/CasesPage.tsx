@@ -47,7 +47,7 @@ export function CasesPage() {
           <p className="eyebrow">Threat Intel</p>
           <h1>CTI cases</h1>
           <p className="sub">
-            IR workspace for threat intel — attach OpenCTI entities and link or create Aegis incidents.
+            IR workspace for threat intel — attach OpenCTI entities and link or create SOC Vision incidents.
           </p>
         </div>
       </header>

@@ -1,4 +1,4 @@
-# Aegis — Enterprise Security Platform
+# SOC Vision — AI-Powered Next-Gen SIEM
 
 Phase 1–8 prototype: SOC UI, grounded AI, SOAR-lite, plus requirement-gap polish (auth lifecycle stubs, roles, settings/email rules, exports, richer drawers), and **OpenCTI Global Threat Intel**.
 

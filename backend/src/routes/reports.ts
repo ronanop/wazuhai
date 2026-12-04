@@ -34,7 +34,7 @@ router.get("/generate/:type", requireAuth, async (req, res) => {
     let report: Record<string, unknown> = {
       type,
       generatedAt: new Date().toISOString(),
-      source: "aegis + wazuh",
+      source: "soc-vision + wazuh",
       disclaimer: "Operational summary from available platform data. Not a certification.",
     };
 
@@ -251,7 +251,7 @@ router.get("/generate/:type", requireAuth, async (req, res) => {
       res.setHeader("Content-Type", "text/csv; charset=utf-8");
       res.setHeader(
         "Content-Disposition",
-        `attachment; filename="aegis-${type}-${Date.now()}.csv"`,
+        `attachment; filename="soc-vision-${type}-${Date.now()}.csv"`,
       );
       return res.send(csv);
     }
@@ -261,7 +261,7 @@ router.get("/generate/:type", requireAuth, async (req, res) => {
       res.setHeader("Content-Type", "application/pdf");
       res.setHeader(
         "Content-Disposition",
-        `attachment; filename="aegis-${type}-${Date.now()}.pdf"`,
+        `attachment; filename="soc-vision-${type}-${Date.now()}.pdf"`,
       );
       return res.send(buf);
     }

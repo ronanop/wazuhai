@@ -1,74 +1,74 @@
-export function BrandMark({ large = false }: { large?: boolean }) {
+const LOGO_SRC = "/brand/soc-vision-logo.jpg";
+
+type BrandMarkProps = {
+  /** Full lockup with taglines (login / marketing). */
+  large?: boolean;
+  /** Compact wordmark for nav bars. */
+  compact?: boolean;
+  /** Shield-only crop for collapsed sidebars. */
+  markOnly?: boolean;
+  className?: string;
+};
+
+export function BrandMark({
+  large = false,
+  compact = false,
+  markOnly = false,
+  className = "",
+}: BrandMarkProps) {
+  const sizeClass = large ? "brand-large" : compact || markOnly ? "brand-compact" : "";
   return (
-    <div className={`brand ${large ? "brand-large" : ""}`}>
-      <div className="brand-glyph" aria-hidden>
-        <svg viewBox="0 0 32 32" fill="none">
-          <path
-            d="M16 3L27 9.5V22.5L16 29L5 22.5V9.5L16 3Z"
-            stroke="currentColor"
-            strokeWidth="1.6"
-          />
-          <path
-            d="M16 10.5V21.5M11.5 13.5L16 16L20.5 13.5"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </div>
-      <div className="brand-copy">
-        <strong>Aegis</strong>
-        {!large && <span>Enterprise Security</span>}
-      </div>
+    <div
+      className={`brand ${sizeClass} ${markOnly ? "brand-mark-only" : ""} ${className}`.trim()}
+      aria-label="SOC Vision"
+    >
+      <img
+        className="brand-logo"
+        src={LOGO_SRC}
+        alt="SOC Vision — AI-Powered Next-Gen SIEM"
+        draggable={false}
+      />
       <style>{`
         .brand {
-          display: flex;
+          display: inline-flex;
           align-items: center;
-          gap: 0.75rem;
+          line-height: 0;
         }
-        .brand-glyph {
-          width: 34px;
+        .brand-logo {
+          display: block;
+          height: 40px;
+          width: auto;
+          max-width: min(240px, 58vw);
+          object-fit: contain;
+          object-position: left center;
+          user-select: none;
+        }
+        .brand-compact .brand-logo {
           height: 34px;
-          border-radius: 11px;
-          display: grid;
-          place-items: center;
-          color: var(--ink);
-          background: rgba(255,255,255,0.7);
-          border: 1px solid var(--line);
+          max-width: 168px;
         }
-        .brand-glyph svg {
-          width: 18px;
-          height: 18px;
+        .brand-large .brand-logo {
+          height: auto;
+          width: min(100%, 340px);
+          max-width: 340px;
         }
-        .brand-copy {
-          display: grid;
-          gap: 0.05rem;
+        .brand-mark-only {
+          width: 36px;
+          height: 36px;
+          overflow: hidden;
+          border-radius: 10px;
+          flex-shrink: 0;
+          background: #fff;
+          border: 1px solid rgba(0, 86, 210, 0.12);
         }
-        .brand-copy strong {
-          font-weight: 600;
-          letter-spacing: -0.02em;
-          font-size: 1.05rem;
-        }
-        .brand-copy span {
-          font-size: 0.72rem;
-          color: var(--muted);
-          letter-spacing: 0.02em;
-        }
-        .brand-large .brand-glyph {
-          width: 48px;
-          height: 48px;
-          border-radius: 16px;
-        }
-        .brand-large .brand-glyph svg {
-          width: 24px;
-          height: 24px;
-        }
-        .brand-large .brand-copy strong {
-          font-family: var(--display);
-          font-size: 2rem;
-          font-weight: 400;
-          letter-spacing: -0.03em;
+        .brand-mark-only .brand-logo {
+          height: 36px;
+          width: 120px;
+          max-width: none;
+          object-fit: cover;
+          object-position: 8% center;
+          transform: scale(1.35);
+          transform-origin: 12% center;
         }
       `}</style>
     </div>

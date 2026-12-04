@@ -84,8 +84,8 @@ router.post("/invite", requireAuth, requireRoles("ADMINISTRATOR"), async (req, r
 
   await sendMail({
     to: email,
-    subject: "Aegis invitation",
-    body: `You are invited to Aegis.\nAccept invite token: ${token.raw}\n(Or open /accept-invite?token=...)`,
+    subject: "SOC Vision invitation",
+    body: `You are invited to SOC Vision.\nAccept invite token: ${token.raw}\n(Or open /accept-invite?token=...)`,
   });
 
   await writeAudit({
@@ -155,7 +155,7 @@ router.post("/:id/reset-password", requireAuth, requireRoles("ADMINISTRATOR"), a
   });
   await sendMail({
     to: user.email,
-    subject: "Aegis password reset",
+    subject: "SOC Vision password reset",
     body: `Password reset token: ${token.raw}`,
   });
   await writeAudit({

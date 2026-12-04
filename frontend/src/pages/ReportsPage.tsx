@@ -37,7 +37,7 @@ export function ReportsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `aegis-${selected}.csv`;
+    a.download = `soc-vision-${selected}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -52,7 +52,7 @@ export function ReportsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `aegis-${selected}.pdf`;
+    a.download = `soc-vision-${selected}.pdf`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -63,7 +63,7 @@ export function ReportsPage() {
         <p className="eyebrow">Reporting</p>
         <h1>Report Center</h1>
         <p className="sub">
-          Generate operational summaries from live Wazuh telemetry and Aegis workflow data. Export CSV where useful.
+          Generate operational summaries from live Wazuh telemetry and SOC Vision workflow data. Export CSV where useful.
         </p>
       </header>
 

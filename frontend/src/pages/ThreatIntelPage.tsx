@@ -253,7 +253,7 @@ export function ThreatIntelPage() {
           <p className="eyebrow">Intelligence</p>
           <h1>Threat Intel</h1>
           <p className="sub">
-            Premium OpenCTI landscape for Aegis — intrusion sets, malware, relationships, and live STIX
+            Premium OpenCTI landscape for SOC Vision — intrusion sets, malware, relationships, and live STIX
             activity.
           </p>
         </div>

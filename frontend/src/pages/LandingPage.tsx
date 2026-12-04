@@ -26,7 +26,7 @@ export function LandingPage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       >
-        <BrandMark />
+        <BrandMark compact />
         <div className="nav-actions">
           {user ? (
             <Link className="btn btn-primary" to="/app">
@@ -47,11 +47,16 @@ export function LandingPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="brand-signal">Aegis</p>
-          <h1>Security operations with clear signal.</h1>
+          <p className="eyebrow">AI-Powered Next-Gen SIEM</p>
+          <h1 className="brand-signal">
+            SOC <span>Vision</span>
+          </h1>
+          <p className="tagline">
+            See Beyond Threats. <em>Secure Beyond Limits.</em>
+          </p>
           <p className="support">
             Monitor Wazuh telemetry, investigate incidents, and respond with grounded AI — one composed
-            command surface.
+            command surface for modern security operations.
           </p>
           <div className="cta-row">
             {user ? (
@@ -86,7 +91,7 @@ export function LandingPage() {
           inset: 0;
           background:
             linear-gradient(115deg, rgba(238,240,244,0.2) 0%, rgba(238,240,244,0.72) 42%, rgba(247,248,250,0.55) 100%),
-            radial-gradient(900px 520px at 78% 42%, rgba(28,78,216,0.16), transparent 60%);
+            radial-gradient(900px 520px at 78% 42%, rgba(0,86,210,0.16), transparent 60%);
         }
         .visual-glow {
           position: absolute;
@@ -96,8 +101,8 @@ export function LandingPage() {
           height: min(70vh, 640px);
           border-radius: 40% 48% 42% 55%;
           background:
-            radial-gradient(circle at 40% 40%, rgba(42,94,240,0.22), transparent 55%),
-            radial-gradient(circle at 70% 60%, rgba(18,19,26,0.08), transparent 50%);
+            radial-gradient(circle at 40% 40%, rgba(0,86,210,0.22), transparent 55%),
+            radial-gradient(circle at 70% 60%, rgba(0,174,239,0.14), transparent 50%);
           filter: blur(8px);
           animation: drift 14s ease-in-out infinite alternate;
         }
@@ -110,12 +115,12 @@ export function LandingPage() {
           border-radius: 28px;
           border: 1px solid rgba(18,19,26,0.08);
           background-image:
-            linear-gradient(rgba(28,78,216,0.05) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(28,78,216,0.05) 1px, transparent 1px);
+            linear-gradient(rgba(0,86,210,0.06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0,174,239,0.05) 1px, transparent 1px);
           background-size: 44px 44px;
           mask-image: linear-gradient(135deg, transparent 0%, #000 28%, #000 78%, transparent 100%);
           transform: perspective(900px) rotateY(-18deg) rotateX(8deg);
-          box-shadow: inset 0 0 80px rgba(28,78,216,0.06);
+          box-shadow: inset 0 0 80px rgba(0,86,210,0.06);
         }
         .visual-panel {
           position: absolute;
@@ -153,7 +158,7 @@ export function LandingPage() {
           top: 20%;
           width: min(48vw, 600px);
           height: 2px;
-          background: linear-gradient(90deg, transparent, rgba(28,78,216,0.45), transparent);
+          background: linear-gradient(90deg, transparent, rgba(0,174,239,0.55), transparent);
           animation: scan 5.5s ease-in-out infinite;
           opacity: 0.7;
         }
@@ -180,31 +185,44 @@ export function LandingPage() {
         .hero-copy {
           max-width: 34rem;
         }
+        .eyebrow {
+          margin: 0 0 0.75rem;
+          text-transform: uppercase;
+          letter-spacing: 0.14em;
+          font-size: 0.72rem;
+          font-weight: 600;
+          color: var(--accent);
+        }
         .brand-signal {
-          margin: 0 0 0.85rem;
+          margin: 0;
           font-family: var(--display);
-          font-size: clamp(2.6rem, 5vw, 3.8rem);
-          font-weight: 400;
-          letter-spacing: -0.03em;
+          font-size: clamp(2.8rem, 5.4vw, 4rem);
+          font-weight: 700;
+          letter-spacing: -0.035em;
           line-height: 1;
           color: var(--ink);
         }
-        .hero-copy h1 {
-          margin: 0;
-          font-family: var(--font);
-          font-weight: 500;
-          font-size: clamp(1.55rem, 2.6vw, 2.05rem);
-          letter-spacing: -0.025em;
-          line-height: 1.25;
+        .brand-signal span {
+          color: var(--accent);
+        }
+        .tagline {
+          margin: 0.85rem 0 0;
+          font-size: clamp(1.05rem, 2vw, 1.25rem);
+          font-style: italic;
           color: var(--ink-soft);
-          max-width: 18ch;
+          letter-spacing: -0.01em;
+        }
+        .tagline em {
+          font-style: italic;
+          font-weight: 700;
+          color: var(--accent);
         }
         .support {
-          margin: 1.1rem 0 0;
+          margin: 1rem 0 0;
           color: var(--muted);
           font-size: 1.05rem;
           line-height: 1.55;
-          max-width: 34ch;
+          max-width: 38ch;
         }
         .cta-row {
           display: flex;
@@ -242,9 +260,6 @@ export function LandingPage() {
           }
           .hero-copy {
             max-width: 100%;
-          }
-          .hero-copy h1 {
-            max-width: none;
           }
           .support {
             max-width: 40ch;

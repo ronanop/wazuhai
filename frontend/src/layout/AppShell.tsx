@@ -25,6 +25,7 @@ import {
   IconVulns,
 } from "../components/NavIcons";
 import { AiAssistant } from "../components/AiAssistant";
+import { BrandMark } from "../components/BrandMark";
 import { useAuth } from "../auth/AuthContext";
 import { api, type AppNotification } from "../api/client";
 const TITLE_MAP: Array<{ match: RegExp; title: string }> = [
@@ -52,7 +53,7 @@ const TITLE_MAP: Array<{ match: RegExp; title: string }> = [
   { match: /^\/app\/profile/, title: "Profile" },
 ];
 
-const SIDEBAR_KEY = "aegis.sidebar.collapsed";
+const SIDEBAR_KEY = "socvision.sidebar.collapsed";
 
 function NavItem({
   to,
@@ -104,7 +105,7 @@ export function AppShell() {
 
   const pageTitle = useMemo(() => {
     const hit = TITLE_MAP.find((t) => t.match.test(location.pathname));
-    return hit?.title || "Aegis";
+    return hit?.title || "SOC Vision";
   }, [location.pathname]);
 
   async function refreshNotifications() {
@@ -147,28 +148,9 @@ export function AppShell() {
             }}
             role="button"
             tabIndex={0}
-            title="Aegis"
+            title="SOC Vision"
           >
-            <div className="app-brand-mark" aria-hidden>
-              <svg viewBox="0 0 32 32" fill="none">
-                <path
-                  d="M16 3L27 9.5V22.5L16 29L5 22.5V9.5L16 3Z"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                />
-                <path
-                  d="M16 10.5V21.5M11.5 13.5L16 16L20.5 13.5"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-            <div className="app-brand-text">
-              <strong>Aegis</strong>
-              <span>Security Platform</span>
-            </div>
+            {collapsed ? <BrandMark markOnly /> : <BrandMark compact />}
           </div>
           <button
             className="sidebar-toggle"
@@ -332,7 +314,7 @@ export function AppShell() {
                 />
               </svg>
             </button>
-            <span>Aegis</span>
+            <span>SOC Vision</span>
             <span className="sep">/</span>
             <strong>{pageTitle}</strong>
           </div>
@@ -432,38 +414,11 @@ export function AppShell() {
           border-radius: 10px;
         }
         .app-brand:hover { background: var(--sidebar-hover); }
-        .app-brand-mark {
-          width: 36px;
-          height: 36px;
-          border-radius: 10px;
-          display: grid;
-          place-items: center;
-          color: #fff;
-          background: linear-gradient(145deg, #3b82f6, #1d4ed8);
-          box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
-          flex-shrink: 0;
-        }
-        .app-brand-mark svg { width: 18px; height: 18px; }
-        .app-brand-text {
+        .app-brand .brand {
           min-width: 0;
-          overflow: hidden;
         }
-        .app-brand-text strong {
-          display: block;
-          color: #fff;
-          font-size: 1.05rem;
-          font-weight: 700;
-          letter-spacing: -0.02em;
-          white-space: nowrap;
-          line-height: 1.2;
-        }
-        .app-brand-text span {
-          display: block;
-          margin-top: 0.12rem;
-          color: var(--sidebar-muted);
-          font-size: 0.75rem;
-          font-weight: 500;
-          white-space: nowrap;
+        .app-brand .brand-logo {
+          filter: drop-shadow(0 2px 8px rgba(0, 86, 210, 0.25));
         }
         .sidebar-toggle {
           appearance: none;
@@ -639,7 +594,6 @@ export function AppShell() {
           background: rgba(220, 38, 38, 0.18);
           color: #fca5a5;
         }
-        .app-shell.is-collapsed .app-brand-text,
         .app-shell.is-collapsed .app-user-meta,
         .app-shell.is-collapsed .nav-label,
         .app-shell.is-collapsed .nav-text,
@@ -666,8 +620,8 @@ export function AppShell() {
           border: 1px solid rgba(255,255,255,0.14);
         }
         .app-shell.is-collapsed .sidebar-toggle:not(.topbar-toggle):hover {
-          background: rgba(59, 130, 246, 0.35);
-          border-color: rgba(96, 165, 250, 0.55);
+          background: rgba(0, 174, 239, 0.35);
+          border-color: rgba(0, 174, 239, 0.55);
         }
         .app-shell.is-collapsed .app-nav {
           padding: 0.6rem 0.45rem;
@@ -812,7 +766,6 @@ export function AppShell() {
             min-height: 100vh;
             overflow: visible;
           }
-          .app-shell.is-collapsed .app-brand-text { display: block; }
           .app-shell.is-collapsed .app-user-meta { display: block; }
           .app-shell.is-collapsed .nav-label { display: block; }
           .app-shell.is-collapsed .nav-text { display: inline; }

@@ -153,7 +153,7 @@ export function AiAssistant() {
       )}
 
       {open && (
-        <section className={`ai-panel ${minimized ? "is-min" : ""}`} aria-label="Aegis AI assistant">
+        <section className={`ai-panel ${minimized ? "is-min" : ""}`} aria-label="SOC Vision AI assistant">
           <header className="ai-head">
             <div className="ai-brand">
               <div className="ai-avatar" aria-hidden>
@@ -165,7 +165,7 @@ export function AiAssistant() {
                 </svg>
               </div>
               <div className="ai-titles">
-                <strong>Aegis Assistant</strong>
+                <strong>SOC Vision Assistant</strong>
                 <div className="ai-status-row">
                   <span className={`ai-pill ${meta.grounding ? "ok" : ""}`}>
                     {meta.grounding ? "Grounded" : "No grounding"}
