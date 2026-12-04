@@ -30,10 +30,17 @@ Firewall: allow `22`, `80`, `443` (and `8000` until Coolify has a domain). Do **
 
 ## 2) Create the Coolify application
 
-1. **+ New** → Private GitHub repo `ronanop/wazuhai` (or your fork).
+1. **+ New** → GitHub repo `ronanop/wazuhai` (public or private with GitHub App).
 2. Build Pack / strategy: **Docker Compose**.
-3. **Docker Compose Location:** `/docker-compose.coolify.yml`
-4. Base Directory: `/` (repo root).
+3. Base Directory: `/` (repo root).
+4. **Docker Compose Location** — pick one:
+
+| Host | Compose file | Notes |
+| --- | --- | --- |
+| Fresh / ≥8 GB RAM | `/docker-compose.coolify.yml` | Aegis + OpenCTI |
+| Same host as Wazuh / ~4 GB RAM | `/docker-compose.coolify.aegis.yml` | Aegis only; Wazuh via `host.docker.internal` |
+
+Env template: [`.env.coolify.example`](.env.coolify.example) (full) or [`.env.coolify.aegis.example`](.env.coolify.aegis.example) (Aegis-only).
 
 ## 3) Environment variables
 
